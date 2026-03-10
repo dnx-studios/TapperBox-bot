@@ -49,11 +49,12 @@ body {
     position: relative;
     padding: 0;
     text-align: center;
-    min-height: 60vh;
+    min-height: 80vh; /* Increased height for better banner visibility */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: #000; /* Dark background for the hero */
 }
 
 .hero-banner-container {
@@ -69,8 +70,9 @@ body {
 .hero-bg {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    opacity: 0.5;
+    object-fit: contain; /* Banner not zoomed, fully visible */
+    object-position: center;
+    opacity: 0.8; /* Higher opacity for the banner */
 }
 
 .hero-overlay {
@@ -79,8 +81,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    /* Degradado de abajo hacia arriba (desvanecimiento) */
-    background: linear-gradient(0deg, var(--bg-color) 10%, rgba(5, 5, 5, 0.6) 40%, rgba(5, 5, 5, 0.2) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 70%, var(--bg-color) 100%);
 }
 
 .hero-content {
@@ -149,26 +150,28 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--accent-color);
+    background: linear-gradient(135deg, var(--accent-color), #7289da);
     color: white;
+    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
 }
 
 .btn-primary:hover {
-    background-color: var(--accent-hover);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(88, 101, 242, 0.4);
+    background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5);
 }
 
 .btn-secondary {
-    background-color: var(--secondary-color);
+    background-color: transparent;
     color: white;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    background-color: var(--secondary-hover);
-    transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.4);
 }
 
 .btn-dnx {
@@ -191,11 +194,16 @@ body {
 }
 
 .card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
+    background: linear-gradient(145deg, #0a0a0a, #111111);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
     padding: 40px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(88, 101, 242, 0.3);
 }
 
 .card h2 {
@@ -297,22 +305,28 @@ footer {
 }
 
 .watermark-container {
-    margin-top: 60px;
-    display: flex;
-    justify-content: center;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    margin-top: 0;
 }
 
 .watermark {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
     cursor: pointer;
     transition: all 0.4s ease;
     user-select: none;
     font-weight: 600;
-    padding: 12px 24px;
-    border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.02);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .watermark:hover {
