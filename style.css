@@ -413,6 +413,7 @@ footer {
     align-items: center;
     gap: 15px;
     letter-spacing: 1px;
+    border-radius: 4px;
 }
 
 .watermark::after {
